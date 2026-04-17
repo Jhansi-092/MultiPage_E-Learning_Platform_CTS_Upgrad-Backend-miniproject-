@@ -1,0 +1,117 @@
+@page "/Courses/Detail/{id?}"
+@model ELearningPlatform.Web.Pages.Courses.DetailModel
+@{
+    ViewData["Title"] = "Course Detail";
+}
+
+<!-- Hero Section -->
+<section class="position-relative hero-gradient d-flex align-items-center overflow-hidden py-5" style="min-height: 200px; margin:-1.5rem -1.5rem 3rem -1.5rem; border-radius: 0 0 24px 24px;">
+    <div class="position-absolute w-100 h-100 top-0 start-0 opacity-25">
+        <img alt="Abstract Pattern" class="w-100 h-100 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFw_5Sy7UQJ-Y_Us78eEsF3mayJi9071ty_KttGcnaW3o1dDePN4_LKhItKUgksyDXSN8DBOtMFowmfUf-J0G55h4TWgThsGU3cbMtvc5f4xNatwnRHTK0tTljViz5R2soC853MGgauWI0RcH4dSBL6ggWnytXnbDVEVHy7387pM4-nfp8QVXEamZL2rOUR2gfYofdLunwCsr4Wz3R8C4ylSNxsYB9cEHKQF-Rq2uIHvkDweDn8o7ARYC11MhjfOKrbrVFVN_cTSU"/>
+    </div>
+    <div class="container position-relative z-1 px-4">
+        <div style="max-width: 800px;">
+            <span class="d-inline-block bg-white bg-opacity-25 backdrop-blur-md text-white px-2 py-1 rounded text-[10px] fw-bold tracking-widest mb-3 text-uppercase">COURSE</span>
+            <h1 class="text-[28px] fw-bold text-white editorial-tight mb-4" id="course-title">Loading Course...</h1>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+                <div class="d-flex align-items-center gap-2">
+                    <img alt="Instructor" class="rounded-circle border border-2 object-cover" style="width: 40px; height: 40px; border-color: rgba(255,255,255,0.3) !important;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8e708dENm_xzR4IBEk399GenwRAuAZMjYlqDXnA5Vr9GqMnGfsXkl3MpANHBdIYHS_TWRI6jnDiDoTH5n4AL4iksqsFFCKDBjztmNRREqFPsWRveSxTyGugxs81v7WPJKOVXsqrEC4ArwxuNiVUv3ueAx0q0ac0NiDnGow6jSm7qIOU4nEpi3bLaBlfoqsRxWp_Iq-2pOwXwHtmBNc21CpZr7-wmb91w24A5qXNleXgQFvwtVUhYSUbNmxShw91YJL_3gM2V5oEE"/>
+                    <span class="text-white fw-medium text-[14px]">Instructor</span>
+                </div>
+                <div class="d-flex align-items-center gap-3 text-white opacity-75 text-[14px]">
+                    <span class="d-flex align-items-center gap-1"><span class="material-symbols-outlined text-[18px]">play_circle</span> <span id="lesson-count">0</span> lessons</span>
+                    <span class="d-flex align-items-center gap-1"><span class="material-symbols-outlined text-[18px]">quiz</span> <span id="quiz-count">0</span> quizzes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content Area -->
+<div class="row g-5 pb-5">
+    <!-- Left Column (65%) -->
+    <div class="col-12 col-lg-8">
+        <div class="d-flex flex-column gap-5">
+            <!-- About Course -->
+            <article>
+                <h2 class="fs-4 fw-semibold text-on-surface mb-4">About this course</h2>
+                <p class="text-on-surface-variant text-[14px]" style="line-height: 1.6;" id="course-description">
+                    Loading description...
+                </p>
+            </article>
+            
+            <!-- What you'll learn (Static visual filler as per design) -->
+            <div class="bg-surface-container-low rounded-xl p-4 p-md-5">
+                <h2 class="fs-5 fw-bold text-on-surface mb-4 editorial-tight">What you'll learn</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6 d-flex gap-2">
+                        <span class="material-symbols-outlined text-primary">check_circle</span>
+                        <span class="text-on-surface-variant text-[14px]">Fundamental skills & robust principles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Curriculum Accordion -->
+            <section>
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <h2 class="fs-4 fw-semibold text-on-surface mb-0">Course Curriculum</h2>
+                    <span class="text-[12px] text-outline fw-bold text-uppercase tracking-widest">LESSONS</span>
+                </div>
+                <div class="d-flex flex-column gap-3" id="lessons-accordion">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+            
+            <section class="mt-4">
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <h2 class="fs-4 fw-semibold text-on-surface mb-0">Assessments</h2>
+                </div>
+                <div class="d-flex flex-column gap-3" id="quizzes-list">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Right Column (35%) - Sticky Sidebar -->
+    <aside class="col-12 col-lg-4">
+        <div class="position-sticky d-flex flex-column gap-4" style="top: 88px; z-index: 10;">
+            <!-- Enrollment Card -->
+            <div class="bg-surface-container-lowest rounded-2xl ambient-shadow overflow-hidden">
+                <img alt="Course Preview" class="w-100 object-cover" style="height: 192px;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeq1O6hXULC1PsQT79wNzmYEd999J2sxPmqq79-YThel4k9RL0hweNnQkUgLwRHfQZf8biG0cZjLpJm0o7_tDnqs45lEafhjuY1jMWGRC0ZQ0uO8FSxbk1iGvM-QxrJvckLU5G2_jt0AzDJfjDq6cJiDGPl9sDlyQJbhiG24ntm_H6Ua3OL5qwpLNSsQA-t63skWJuSAMOh5PYIY-MCJbob-Y8n0QQ4XQe1vysm8HskTiWPfeQdCCCgT8q1GEZh2lEVGhtL3t6tlo"/>
+                <div class="p-4 p-md-5">
+                    <div class="mb-4" id="progress-container" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-[10px] fw-bold tracking-widest text-outline text-uppercase">YOUR PROGRESS</span>
+                            <span class="text-[10px] fw-bold text-primary" id="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress" style="height: 12px; background-color: var(--surface-container-highest);">
+                            <div class="progress-bar bg-primary rounded-pill" id="progress-bar-fill" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    <button id="enroll-btn" class="btn-gradient w-100 py-3 rounded-xl fw-bold shadow-lg-primary active-scale transition-all">Enroll Now</button>
+                    <p class="text-center text-[12px] text-outline mt-3 mb-0">30-Day Money-Back Guarantee</p>
+                </div>
+            </div>
+            
+            <!-- Instructor Bio -->
+            <div class="bg-surface-container-low rounded-2xl p-4 p-md-5">
+                <h4 class="text-[10px] fw-bold tracking-widest text-outline text-uppercase mb-4">INSTRUCTOR</h4>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img alt="Instructor" class="rounded-xl object-cover" style="width: 64px; height: 64px;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPUwLXy75vbdRnDKOWlmAZrZRoyRGy78ORVyEKokVjhkY9nEn0jyiSKDSBAge7I613wIZw7Cbu8HfgyflxL7mpMo73ps9mEJGFOqTkC2-anIY7XErOTJJURR9pZoYAGry0oQG022rqnMDpHnehiEfTdEDpysaXZwe_GdBVSN6vXdC_294I3rlkJOLqXAfU2qIC36YwlYjCMPc_ssdDbHbcXca1-aYEdbley3H_LrhnvkLVQYPUh8TarCP8zwGIJ8nkMZGg33-dlSc"/>
+                    <div>
+                        <h5 class="fw-bold text-on-surface mb-1">Julian Sterling</h5>
+                        <p class="text-[14px] text-on-surface-variant mb-0">Lead Product Architect</p>
+                    </div>
+                </div>
+                <p class="text-[14px] text-on-surface-variant mb-4" style="line-height: 1.6;">
+                    Professional teaching complex curriculum architectures.
+                </p>
+            </div>
+        </div>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/course-detail.js" asp-append-version="true"></script>
+}

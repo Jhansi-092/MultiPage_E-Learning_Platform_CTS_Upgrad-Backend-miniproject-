@@ -1,0 +1,122 @@
+@page "/Lessons/View/{courseId}/{lessonId}"
+@model ELearningPlatform.Web.Pages.Lessons.ViewModel
+@{
+    ViewData["HideLayout"] = true;
+    ViewData["Title"] = "Lesson Viewer";
+    
+    // Extracted from original auth context for avatar initials mapping
+    var name  = Model.CurrentUserName;
+    var initials = string.IsNullOrEmpty(name) ? "" : string.Join("", name.Split(' ').Where(w => w.Length > 0).Take(2).Select(w => w[0].ToString().ToUpper()));
+}
+
+<!-- Custom Top Navigation Bar for Lesson Viewer -->
+<header class="fixed-top w-100 z-50 glass-header border-bottom d-flex justify-content-between align-items-center px-4" style="height: 64px; border-color: var(--surface-container-high) !important; z-index: 1040;">
+    <div class="d-flex align-items-center gap-4">
+        <a class="fs-5 fw-bold tracking-tight text-on-surface text-decoration-none d-flex align-items-center gap-2" href="/dashboard/">
+            <span class="material-symbols-outlined text-primary" style="font-size: 24px;">school</span>
+            EduLearn
+        </a>
+        <!-- Breadcrumbs -->
+        <nav class="d-none d-md-flex align-items-center gap-2 text-[14px] fw-medium text-on-surface-variant">
+            <a href="/courses/" class="text-decoration-none text-on-surface-variant cursor-pointer transition-colors" onmouseover="this.style.color='var(--primary)';" onmouseout="this.style.color='var(--on-surface-variant)';">Courses</a>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+            <a href="/courses/detail/@Model.CourseId/" class="text-decoration-none text-on-surface-variant cursor-pointer transition-colors" onmouseover="this.style.color='var(--primary)';" onmouseout="this.style.color='var(--on-surface-variant)';" id="breadcrumb-course-title">Loading...</a>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+            <span class="text-on-surface" id="breadcrumb-lesson-title">Loading...</span>
+        </nav>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <button id="mark-complete-btn" class="btn-gradient px-4 py-2 rounded-lg fw-semibold text-[14px] shadow-sm active-scale transition-all" style="display:none;">
+            Mark as Complete
+        </button>
+        <div class="rounded-circle overflow-hidden border border-2 border-primary-fixed d-flex align-items-center justify-content-center fw-bold text-primary" style="width: 40px; height: 40px; background-color: var(--primary-fixed);">
+            @initials
+        </div>
+    </div>
+</header>
+
+<div class="container-fluid max-w-1440 mx-auto px-2 px-md-4" style="padding-top: 96px; padding-bottom: 48px; max-width: 1440px;">
+    <div class="row g-4">
+        <!-- Left Panel: Lesson Content (70%) -->
+        <section class="col-12 col-md-8">
+            <div class="bg-surface-container-lowest rounded-xl p-4 p-md-5 ambient-shadow border border-outline-variant-10">
+                <header class="mb-4">
+                    <span class="text-primary fw-bold tracking-widest text-uppercase text-[10px]" id="lesson-module-text">Module</span>
+                    <h1 class="fs-3 fw-bold tracking-tight text-on-surface mt-2" id="lesson-title">Loading...</h1>
+                </header>
+                
+                <div class="w-100 rounded-xl overflow-hidden mb-4 bg-surface-container-low position-relative cursor-pointer hover-shadow" style="aspect-ratio: 16/9;">
+                    <img alt="Lesson Hero" class="w-100 h-100 object-cover hover-scale-img transition-all" style="transition-duration: 700ms;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO_lhjYTPbkgI6AyFRm-V8xB9oGRDeyW1MnDc79C3NxLCfS64OrV9JgkVIk1W-EmIjD1FTy5sOImwMpc0ZAth7y5gVCJ8VE1aLey8Bg96X593Ua3YQ4uKDAJ3t2rHnvnC1JxjUoLv15Acm4xMJOQtv8zxm0SGwL314GVuLZwnAlCpDtTs4wFAG9sNV16LqVB5s7-yqS1fvJtgj2XNwl8E_gm6g0JNwWTyGelrCk0DM6MW2N6kZ14o9P5a8BZ0jhXE_TlJKzrV_YQU"/>
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center transition-colors" style="background-color: rgba(25, 28, 29, 0.2);" onmouseover="this.style.backgroundColor='rgba(25, 28, 29, 0.3)';" onmouseout="this.style.backgroundColor='rgba(25, 28, 29, 0.2)';">
+                        <div class="rounded-circle bg-white d-flex align-items-center justify-content-center shadow-lg" style="width: 64px; height: 64px;">
+                            <span class="material-symbols-outlined text-primary text-[36px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Styles applied via class or stylesheet, directly inject logic -->
+                <style>
+                    .lesson-content p { margin-bottom: 1.5rem; line-height: 1.6; color: var(--on-surface-variant); }
+                    .lesson-content h3 { font-weight: 600; font-size: 1.125rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--on-surface); }
+                </style>
+                <article class="lesson-content text-[16px]" id="lesson-content-container">
+                    <p>Loading content...</p>
+                </article>
+
+                <!-- Lesson Navigation -->
+                <nav class="mt-5 pt-4 d-flex justify-content-between align-items-center border-top border-outline-variant-10">
+                    <button id="prev-lesson-btn" class="btn btn-link d-flex align-items-center gap-2 px-3 py-2 text-on-surface-variant fw-medium text-decoration-none transition-colors" onmouseover="this.style.color='var(--primary)';" onmouseout="this.style.color='var(--on-surface-variant)';">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Previous Lesson
+                    </button>
+                    <button id="next-lesson-btn" class="btn bg-surface-container-highest flex align-items-center gap-2 px-4 py-2 text-on-surface fw-semibold rounded-lg transition-colors hover-bg-surface-dim">
+                        Next Lesson
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Right Panel: Course Sidebar (30%) -->
+        <aside class="col-12 col-md-4">
+            <div class="position-sticky d-flex flex-column gap-4" style="top: 88px;">
+                <!-- Course Lessons List -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant-10">
+                    <div class="p-4 border-bottom border-outline-variant-10 d-flex justify-content-between align-items-center">
+                        <h2 class="fw-bold fs-6 mb-0 text-on-surface">Course Lessons</h2>
+                        <span class="text-[12px] fw-semibold text-primary" id="course-progress">0% Complete</span>
+                    </div>
+                    <div class="overflow-auto" style="max-height: 500px;" id="course-lessons-list">
+                        <!-- Loaded by JS -->
+                    </div>
+                    <div class="p-4 bg-surface-container-low" id="quiz-btn-container" style="display: none;">
+                        <button id="take-quiz-btn" class="btn bg-on-surface text-white w-100 rounded-lg fw-bold text-[14px] d-flex align-items-center justify-content-center gap-2 transition-colors" onmouseover="this.style.backgroundColor='var(--inverse-surface)';" onmouseout="this.style.backgroundColor='var(--on-surface)';">
+                            <span class="material-symbols-outlined text-[14px]">quiz</span>
+                            Take Module Quiz
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Instructor Card -->
+                <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant-10">
+                    <h3 class="text-[10px] text-on-surface-variant fw-bold mb-3 tracking-widest text-uppercase">INSTRUCTOR</h3>
+                    <div class="d-flex align-items-center gap-3">
+                        <img alt="Instructor" class="rounded-lg object-cover" style="width: 48px; height: 48px;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnn-pY9RfEgU3plU3SC78Jqets0fsdhu5Wxd2375y3jizOIrcN0Y5uLEmc0Qpz3BNMfwg49khCsr5qLqMCsvvIQ4wb6B874awY2hixdcQuT7xC7_u9cg4vjBs2XVYC04GJT_a60sSAAEL_25kCsRkgvfgZ5MlOlO5BLEq6fFwmwswBYSexHpkwpR974_64Dl9qNHi4zWdvallBm-bupgpdiOZMogxMSjhWIvO54bASngFcIthOpSGau_O8NinPbASwRsL5UIIlA7M"/>
+                        <div>
+                            <p class="fw-bold text-on-surface mb-0 lh-1">Sarah Chen</p>
+                            <p class="text-[12px] text-on-surface-variant mb-0 mt-1">Senior Design Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const COURSE_ID_PARAM = @Model.CourseId;
+        const LESSON_ID_PARAM = @Model.LessonId;
+    </script>
+    <script src="~/js/pages/lesson.js" asp-append-version="true"></script>
+}

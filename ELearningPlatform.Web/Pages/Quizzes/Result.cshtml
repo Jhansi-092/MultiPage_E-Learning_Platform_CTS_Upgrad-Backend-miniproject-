@@ -1,0 +1,112 @@
+@page "/Quizzes/Result/{courseId}/{resultId}"
+@model ELearningPlatform.Web.Pages.Quizzes.ResultModel
+@{
+    ViewData["HideLayout"] = true; // Use custom navigation like Take page
+    ViewData["Title"] = "Quiz Result";
+    
+    var name  = Model.CurrentUserName;
+    var initials = string.IsNullOrEmpty(name) ? "" : string.Join("", name.Split(' ').Where(w => w.Length > 0).Take(2).Select(w => w[0].ToString().ToUpper()));
+}
+
+<!-- Top Navigation Bar -->
+<nav class="fixed-top w-100 glass-nav border-bottom d-flex justify-content-between align-items-center px-4" style="height: 64px; border-color: rgba(199, 196, 216, 0.15) !important;">
+    <a href="/Dashboard" class="text-decoration-none text-on-surface d-flex align-items-center gap-2">
+        <div class="bg-primary rounded d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+            <span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">school</span>
+        </div>
+        <span class="fs-5 fw-bold tracking-tight">EduLearn</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+        <div class="rounded-circle overflow-hidden border border-2 border-primary-fixed d-flex align-items-center justify-content-center fw-bold text-primary" style="width: 40px; height: 40px; background-color: var(--primary-fixed);">
+            @initials
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="d-flex flex-column align-items-center px-4 px-md-5" style="padding-top: 96px; padding-bottom: 64px;">
+    <div class="w-100" style="max-width: 600px;">
+        
+        <!-- Result Hero -->
+        <section class="text-center mb-5">
+            <div class="position-relative d-inline-flex justify-content-center align-items-center mx-auto mb-4">
+                <!-- Score Circle SVG -->
+                <svg width="192" height="192" style="transform: rotate(-90deg);">
+                    <circle cx="96" cy="96" r="88" fill="transparent" stroke="var(--surface-container-highest)" stroke-width="12"></circle>
+                    <circle id="score-circle-progress" cx="96" cy="96" r="88" fill="transparent" stroke="var(--primary-container)" stroke-width="12" stroke-dasharray="552.92" stroke-dashoffset="552.92" stroke-linecap="round" style="transition: stroke-dashoffset 1.5s ease-out;"></circle>
+                </svg>
+                <div class="position-absolute top-50 w-100 text-center start-0 translate-middle-y d-flex flex-column align-items-center">
+                    <span id="score-text-percent" class="display-5 fw-bolder tracking-tight lh-1 mb-1">0%</span>
+                    <span class="text-[10px] fw-bold tracking-widest text-outline text-uppercase">Score</span>
+                </div>
+            </div>
+            
+            <div>
+                <h1 class="display-6 fw-bold tracking-tight mb-2">Great job!</h1>
+                <p class="fs-6 text-on-surface-variant mx-auto" style="max-width: 320px;">
+                    You've successfully completed the <span id="quiz-module-name" class="fw-semibold text-primary">assessment</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <div class="row g-3 mb-5">
+            <!-- Correct Answers -->
+            <div class="col-4">
+                <div class="bg-surface-container-lowest p-3 p-md-4 rounded-xl d-flex flex-column align-items-center text-center shadow-sm ghost-border h-100">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 40px; height: 40px; background-color: rgba(5, 150, 105, 0.1); color: var(--success);">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <span id="stat-correct-answers" class="fs-4 fw-bold lh-1 mb-1">0/0</span>
+                    <span class="text-[10px] text-outline tracking-wider text-uppercase fw-medium">Correct</span>
+                </div>
+            </div>
+            <!-- Time Taken -->
+            <div class="col-4">
+                <div class="bg-surface-container-lowest p-3 p-md-4 rounded-xl d-flex flex-column align-items-center text-center shadow-sm ghost-border h-100">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 40px; height: 40px; background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+                    </div>
+                    <span id="stat-duration" class="fs-4 fw-bold lh-1 mb-1">0m 0s</span>
+                    <span class="text-[10px] text-outline tracking-wider text-uppercase fw-medium">Duration</span>
+                </div>
+            </div>
+            <!-- Points -->
+            <div class="col-4">
+                <div class="bg-surface-container-lowest p-3 p-md-4 rounded-xl d-flex flex-column align-items-center text-center shadow-sm ghost-border h-100">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 40px; height: 40px; background-color: rgba(217, 119, 6, 0.1); color: var(--warning);">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    </div>
+                    <span id="stat-points" class="fs-4 fw-bold lh-1 mb-1">0 pts</span>
+                    <span class="text-[10px] text-outline tracking-wider text-uppercase fw-medium">Earned</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Review Section -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fs-5 fw-bold text-on-surface">Detailed Review</h2>
+            </div>
+            
+            <div id="review-list" class="d-flex flex-column gap-3">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Bottom Actions -->
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 pt-4 border-top border-surface-container-low">
+            <a id="btn-back-course" href="/Courses" class="text-decoration-none btn btn-primary fw-bold px-4 py-3 rounded-xl shadow-lg-primary active-scale d-flex align-items-center justify-content-center gap-2">
+                Back to Courses
+            </a>
+            <a id="btn-view-results" href="/Results" class="text-decoration-none btn btn-link text-primary fw-semibold px-4 py-3">
+                View All Results
+            </a>
+        </div>
+        
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/pages/quiz-result.js" asp-append-version="true"></script>
+}

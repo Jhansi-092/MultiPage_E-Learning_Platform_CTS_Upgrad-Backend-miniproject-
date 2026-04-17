@@ -1,0 +1,76 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var currentPage = HttpContextAccessor.HttpContext?.Request.Path.Value ?? "";
+    string IsActive(string path) =>
+        currentPage.StartsWith(path, StringComparison.OrdinalIgnoreCase)
+        ? "active" : "";
+        
+    var name  = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? "";
+    var initials = string.IsNullOrEmpty(name) ? "" : string.Join("", name.Split(' ')
+                    .Where(w => w.Length > 0)
+                    .Take(2)
+                    .Select(w => w[0].ToString().ToUpper()));
+}
+
+<div class="px-4 mb-4 d-flex align-items-center gap-3">
+    <div class="rounded-xl overflow-hidden d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--primary-fixed);">
+        <span class="fw-bold text-primary">@initials</span>
+    </div>
+    <div>
+        <p class="fw-bold mb-0 text-[14px]">@name</p>
+        <p class="mb-0 text-[12px] text-outline">Student</p>
+    </div>
+</div>
+
+<a class="d-flex align-items-center gap-3 px-4 py-2 text-decoration-none transition-colors @(IsActive("/dashboard") == "active" ? "fw-bold" : "text-outline")" 
+   style="@(IsActive("/dashboard") == "active" ? "color: var(--primary); border-right: 4px solid var(--primary);" : "")"
+   onmouseover="this.style.color='var(--on-surface)'; this.style.backgroundColor='var(--surface-container-highest)';" 
+   onmouseout="@(IsActive("/dashboard") == "active" ? "this.style.color='var(--primary)'; this.style.backgroundColor='transparent';" : "this.style.color='var(--outline)'; this.style.backgroundColor='transparent';")" 
+   href="/dashboard/">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">Dashboard</span>
+</a>
+
+<a class="d-flex align-items-center gap-3 px-4 py-2 text-decoration-none transition-colors @(IsActive("/courses") == "active" ? "fw-bold" : "text-outline")" 
+   style="@(IsActive("/courses") == "active" ? "color: var(--primary); border-right: 4px solid var(--primary);" : "")"
+   onmouseover="this.style.color='var(--on-surface)'; this.style.backgroundColor='var(--surface-container-highest)';" 
+   onmouseout="@(IsActive("/courses") == "active" ? "this.style.color='var(--primary)'; this.style.backgroundColor='transparent';" : "this.style.color='var(--outline)'; this.style.backgroundColor='transparent';")" 
+   href="/courses/">
+    <span class="material-symbols-outlined">school</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">My Courses</span>
+</a>
+
+<a class="d-flex align-items-center gap-3 px-4 py-2 text-decoration-none transition-colors @(IsActive("/quizzes") == "active" ? "fw-bold" : "text-outline")" 
+   style="@(IsActive("/quizzes") == "active" ? "color: var(--primary); border-right: 4px solid var(--primary);" : "")"
+   onmouseover="this.style.color='var(--on-surface)'; this.style.backgroundColor='var(--surface-container-highest)';" 
+   onmouseout="@(IsActive("/quizzes") == "active" ? "this.style.color='var(--primary)'; this.style.backgroundColor='transparent';" : "this.style.color='var(--outline)'; this.style.backgroundColor='transparent';")" 
+   href="/quizzes/">
+    <span class="material-symbols-outlined">quiz</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">Quizzes</span>
+</a>
+
+<a class="d-flex align-items-center gap-3 px-4 py-2 text-decoration-none transition-colors @(IsActive("/results") == "active" ? "fw-bold" : "text-outline")" 
+   style="@(IsActive("/results") == "active" ? "color: var(--primary); border-right: 4px solid var(--primary);" : "")"
+   onmouseover="this.style.color='var(--on-surface)'; this.style.backgroundColor='var(--surface-container-highest)';" 
+   onmouseout="@(IsActive("/results") == "active" ? "this.style.color='var(--primary)'; this.style.backgroundColor='transparent';" : "this.style.color='var(--outline)'; this.style.backgroundColor='transparent';")" 
+   href="/results/">
+    <span class="material-symbols-outlined">assignment_turned_in</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">Results</span>
+</a>
+
+<a class="d-flex align-items-center gap-3 px-4 py-2 text-decoration-none transition-colors @(IsActive("/profile") == "active" ? "fw-bold" : "text-outline")" 
+   style="@(IsActive("/profile") == "active" ? "color: var(--primary); border-right: 4px solid var(--primary);" : "")"
+   onmouseover="this.style.color='var(--on-surface)'; this.style.backgroundColor='var(--surface-container-highest)';" 
+   onmouseout="@(IsActive("/profile") == "active" ? "this.style.color='var(--primary)'; this.style.backgroundColor='transparent';" : "this.style.color='var(--outline)'; this.style.backgroundColor='transparent';")" 
+   href="/profile/">
+    <span class="material-symbols-outlined">person</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">Profile</span>
+</a>
+
+<a href="/auth/logout/" class="d-flex align-items-center gap-3 px-4 py-2 mt-auto text-outline text-decoration-none transition-colors" 
+   onmouseover="this.style.color='var(--error)'; this.style.backgroundColor='var(--error-container)';" 
+   onmouseout="this.style.color='var(--outline)'; this.style.backgroundColor='transparent';">
+    <span class="material-symbols-outlined">logout</span>
+    <span class="text-[12px] fw-medium tracking-widest text-uppercase">Sign Out</span>
+</a>

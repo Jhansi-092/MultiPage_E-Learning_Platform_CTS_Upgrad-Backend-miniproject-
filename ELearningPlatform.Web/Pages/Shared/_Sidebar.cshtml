@@ -1,0 +1,35 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var currentPage = HttpContextAccessor.HttpContext?.Request.Path.Value ?? "";
+    string IsActive(string path) =>
+        currentPage.StartsWith(path, StringComparison.OrdinalIgnoreCase)
+        ? "active" : "";
+        
+    var name  = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? "";
+    var initials = string.Join("", name.Split(' ')
+                    .Where(w => w.Length > 0)
+                    .Take(2)
+                    .Select(w => w[0].ToString().ToUpper()));
+}
+
+@* Desktop Sidebar (lg screens only) *@
+<aside class="position-fixed start-0 bg-surface-container-low d-none d-lg-flex flex-column py-4 gap-2" style="top: 64px; height: calc(100vh - 64px); width: 240px; z-index: 1030; border-right: 1px solid var(--outline-variant-10);">
+    <partial name="_SidebarContent" />
+</aside>
+
+@* Mobile/Tablet Offcanvas Sidebar *@
+<div class="offcanvas offcanvas-start offcanvas-sidebar d-lg-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+    <div class="offcanvas-header border-bottom border-outline-variant-10">
+        <div class="d-flex align-items-center gap-2">
+            <div class="bg-primary-container text-white d-flex align-items-center justify-content-center rounded" style="width: 32px; height: 32px;">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+            </div>
+            <span class="fs-5 fw-bold tracking-tight">EduLearn</span>
+        </div>
+        <button type="button" class="btn-close text-reset shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column py-4">
+        <partial name="_SidebarContent" />
+    </div>
+</div>

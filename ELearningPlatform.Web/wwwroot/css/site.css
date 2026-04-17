@@ -1,0 +1,318 @@
+/* The Academic Curator - Bootstrap Override & Custom Utilities */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+    --on-surface: #191c1d;
+    --surface-container-highest: #e1e3e4;
+    --primary-fixed: #e2dfff;
+    --tertiary-container: #a44100;
+    --on-secondary-fixed-variant: #413f82;
+    --on-error-container: #93000a;
+    --outline: #777587;
+    --on-tertiary-container: #ffd2be;
+    --error-container: #ffdad6;
+    --inverse-surface: #2e3132;
+    --tertiary-fixed: #ffdbcc;
+    --on-tertiary-fixed: #351000;
+    --on-primary-fixed: #0f0069;
+    --surface-container-lowest: #ffffff;
+    --on-secondary-container: #454386;
+    --on-secondary-fixed: #140f54;
+    --surface-bright: #f8f9fa;
+    --surface-variant: #e1e3e4;
+    --on-error: #ffffff;
+    --secondary-fixed: #e2dfff;
+    --on-background: #191c1d;
+    --inverse-on-surface: #f0f1f2;
+    --primary-container: #4f46e5;
+    --outline-variant: #c7c4d8;
+    --surface-container-low: #f3f4f5;
+    --secondary: #58579b;
+    --on-primary-container: #dad7ff;
+    --background: #f8f9fa;
+    --tertiary: #7e3000;
+    --surface-container: #edeeef;
+    --surface-dim: #d9dadb;
+    --secondary-container: #b6b4ff;
+    --surface-tint: #4d44e3;
+    --on-tertiary: #ffffff;
+    --tertiary-fixed-dim: #ffb695;
+    --on-primary: #ffffff;
+    --secondary-fixed-dim: #c3c0ff;
+    --primary: #3525cd;
+    --on-primary-fixed-variant: #3323cc;
+    --error: #ba1a1a;
+    --on-surface-variant: #464555;
+    --on-secondary: #ffffff;
+    --surface: #f8f9fa;
+    --on-tertiary-fixed-variant: #7b2f00;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--on-surface);
+    background-color: var(--surface);
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+/* Typography Overrides */
+.text-on-surface {
+    color: var(--on-surface) !important;
+}
+
+.text-on-surface-variant {
+    color: var(--on-surface-variant) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-outline {
+    color: var(--outline) !important;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+
+.text-\[10px\] {
+    font-size: 10px !important;
+}
+
+.text-\[12px\] {
+    font-size: 12px !important;
+}
+
+.text-\[16px\] {
+    font-size: 16px !important;
+}
+
+.text-\[28px\] {
+    font-size: 28px !important;
+}
+
+.text-\[36px\] {
+    font-size: 36px !important;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em !important;
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em !important;
+}
+
+.tracking-tighter {
+    letter-spacing: -0.05em !important;
+}
+
+.editorial-tight {
+    letter-spacing: -0.02em;
+}
+
+.font-black {
+    font-weight: 900 !important;
+}
+
+/* Backgrounds */
+.bg-surface {
+    background-color: var(--surface) !important;
+}
+
+.bg-surface-container-lowest {
+    background-color: var(--surface-container-lowest) !important;
+}
+
+.bg-surface-container-low {
+    background-color: var(--surface-container-low) !important;
+}
+
+.bg-surface-container-highest {
+    background-color: var(--surface-container-highest) !important;
+}
+
+.bg-surface-bright {
+    background-color: var(--surface-bright) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-primary-container {
+    background-color: var(--primary-container) !important;
+}
+
+/* Gradients */
+.hero-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+    border: none;
+    color: white;
+}
+
+.btn-gradient:hover {
+    color: white;
+    filter: brightness(1.1);
+}
+
+/* Glassmorphism & Effects */
+.backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-xl {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+}
+
+/* Custom Sizing/Spacing (Tailwind -> Bootstrap supplements) */
+.w-96 {
+    width: 24rem !important;
+}
+
+.h-96 {
+    height: 24rem !important;
+}
+
+.w-72 {
+    width: 18rem !important;
+}
+
+.h-72 {
+    height: 18rem !important;
+}
+
+/* Responsive Layout Utilities */
+.ps-lg-240 {
+    padding-left: 0;
+}
+
+@media (min-width: 992px) {
+    .ps-lg-240 {
+        padding-left: 240px !important;
+    }
+}
+
+.main-content {
+    transition: padding-left 0.3s ease;
+}
+
+.w-240 {
+    width: 240px;
+}
+
+.w-64 {
+    width: 16rem !important;
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+/* Borders & Shadows */
+.border-outline-variant-10 {
+    border-color: rgba(199, 196, 216, 0.1) !important;
+}
+
+.border-outline-variant-15 {
+    border-color: rgba(199, 196, 216, 0.15) !important;
+}
+
+.rounded-xl {
+    border-radius: 0.75rem !important;
+}
+
+.rounded-2xl {
+    border-radius: 1rem !important;
+}
+
+.rounded-3xl {
+    border-radius: 1.5rem !important;
+}
+
+.shadow-lg-primary {
+    box-shadow: 0 10px 15px -3px rgba(53, 37, 205, 0.2), 0 4px 6px -4px rgba(53, 37, 205, 0.2);
+}
+
+.ambient-shadow {
+    box-shadow: 0 20px 40px rgba(17, 24, 39, 0.06);
+}
+
+/* Forms */
+.form-control-custom {
+    background-color: var(--surface-container-low);
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    color: var(--on-surface);
+}
+
+.form-control-custom:focus {
+    background-color: var(--surface-container-lowest);
+    border-bottom: 2px solid var(--primary);
+    box-shadow: none;
+    outline: none;
+}
+
+/* Misc Utilities */
+.object-cover {
+    object-fit: cover;
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.transition-colors {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.active-scale:active {
+    transform: scale(0.95);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}

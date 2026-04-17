@@ -1,0 +1,104 @@
+@page "/Quizzes/Take/{courseId}/{quizId}"
+@model ELearningPlatform.Web.Pages.Quizzes.TakeModel
+@{
+    ViewData["HideLayout"] = true;
+    ViewData["Title"] = "Take Quiz";
+    ViewData["BodyClass"] = "min-vh-100 d-flex flex-column";
+    
+    var name  = Model.CurrentUserName;
+    var initials = string.IsNullOrEmpty(name) ? "" : string.Join("", name.Split(' ').Where(w => w.Length > 0).Take(2).Select(w => w[0].ToString().ToUpper()));
+}
+
+<style>
+    .progress-bar-glow { box-shadow: 0 0 12px rgba(53, 37, 205, 0.2); }
+    .option-card { border: 2px solid var(--surface-container-high); background-color: var(--surface-bright); cursor: pointer; transition: all 0.2s ease-in-out; }
+    .option-card:hover { border-color: rgba(53, 37, 205, 0.2); }
+    .option-card.selected { border-color: var(--primary); background-color: rgba(53, 37, 205, 0.08); }
+</style>
+
+<!-- Top Navigation Bar -->
+<nav class="fixed-top w-100 glass-nav border-bottom d-flex justify-content-between align-items-center px-4" style="height: 64px; border-color: rgba(199, 196, 216, 0.15) !important;">
+    <a href="/Dashboard" class="text-decoration-none text-on-surface d-flex align-items-center gap-2">
+        <div class="bg-primary rounded d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+            <span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">school</span>
+        </div>
+        <span class="fs-5 fw-bold tracking-tight">EduLearn</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+        <div class="rounded-circle overflow-hidden border border-2 border-primary-fixed d-flex align-items-center justify-content-center fw-bold text-primary" style="width: 40px; height: 40px; background-color: var(--primary-fixed);">
+            @initials
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="d-flex flex-column align-items-center px-4 w-100 flex-grow-1" style="padding-top: 96px; padding-bottom: 120px;">
+    <div class="w-100" style="max-width: 720px;">
+        <!-- Quiz Header Section -->
+        <header class="mb-5">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="text-[11px] fw-medium tracking-widest text-tertiary text-uppercase d-block mb-1">Quiz Module</span>
+                    <h1 class="fs-2 font-black tracking-tight text-on-surface m-0" id="quiz-title">Loading Quiz...</h1>
+                </div>
+                <div class="d-flex align-items-center gap-2 text-on-surface-variant bg-surface-container-low px-3 py-2 rounded-xl">
+                    <span class="material-symbols-outlined text-[20px]">timer</span>
+                    <span class="fw-bold fw-tabular" id="timer-display">--:--</span>
+                </div>
+            </div>
+            
+            <!-- Progress Indicator -->
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-[14px] fw-semibold text-on-surface" id="question-progress-text">Question 1 of 1</span>
+                    <span class="text-[14px] fw-bold text-primary" id="question-progress-percent">0%</span>
+                </div>
+                <div class="progress rounded-pill bg-surface-container-highest" style="height: 12px;">
+                    <div id="progress-bar-fill" class="progress-bar bg-primary rounded-pill progress-bar-glow" role="progressbar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Question Card -->
+        <section class="bg-surface-container-lowest p-4 p-md-5 ambient-shadow border border-outline-variant-10" style="border-radius: 2rem;">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="bg-primary-fixed text-primary px-3 py-1 rounded-lg fw-bold text-[12px]" id="question-number-badge">Q1</span>
+                <span class="rounded-circle bg-outline-variant" style="width: 4px; height: 4px;"></span>
+                <span class="text-[12px] text-outline fw-medium tracking-widest text-uppercase">Multiple Choice</span>
+            </div>
+            
+            <h2 class="fs-5 fw-medium text-on-surface mb-5" style="line-height: 1.6;" id="question-text">
+                Loading question...
+            </h2>
+            
+            <!-- Options Grid -->
+            <div class="d-flex flex-column gap-3" id="options-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Bottom Navigation Shell -->
+<footer class="fixed-bottom w-100 glass-nav border-top py-3" style="z-index: 1040; border-color: rgba(199, 196, 216, 0.15) !important;">
+    <div class="mx-auto px-4 d-flex justify-content-between align-items-center" style="max-width: 768px;">
+        <button id="prev-btn" class="btn btn-link text-on-surface-variant d-flex align-items-center gap-2 px-3 py-2 text-decoration-none fw-medium rounded-pill transition-colors" onmouseover="this.style.backgroundColor='var(--surface-container-low)';" onmouseout="this.style.backgroundColor='transparent';">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span class="d-none d-sm-inline">Previous</span>
+        </button>
+
+        <!-- Dot Indicators -->
+        <div id="dot-indicators" class="d-none d-md-flex align-items-center gap-2">
+            <!-- Injected via JS -->
+        </div>
+
+        <button id="next-btn" class="btn-gradient d-flex align-items-center gap-2 px-4 py-2 rounded-pill fw-bold text-[14px] shadow-lg-primary active-scale transition-all">
+            <span>Next <span class="d-none d-sm-inline">Question</span></span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+    </div>
+</footer>
+
+@section Scripts {
+    <script src="~/js/pages/quiz.js" asp-append-version="true"></script>
+}

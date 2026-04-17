@@ -1,0 +1,103 @@
+@page "/auth/register/"
+@model ELearningPlatform.Web.Pages.Auth.RegisterModel
+@{
+    ViewData["HideLayout"] = true;
+    ViewData["Title"] = "Create Account";
+    ViewData["BodyClass"] = "bg-surface-container-lowest min-vh-100 d-flex flex-column";
+}
+
+<div class="row g-0 flex-grow-1 min-vh-100">
+    <!-- Left Panel: Branding & Illustration (Hidden on mobile) -->
+    <div class="col-md-6 d-none d-md-flex flex-column justify-content-center position-relative overflow-hidden bg-primary px-5 pb-5">
+        <!-- Decorative Elements -->
+        <div class="position-absolute rounded-circle opacity-25" style="top: -10%; right: -10%; width: 400px; height: 400px; background-color: var(--primary-container); filter: blur(48px);"></div>
+        <div class="position-absolute rounded-circle opacity-25" style="bottom: -5%; left: -5%; width: 320px; height: 320px; background-color: var(--surface-tint); filter: blur(40px);"></div>
+        
+        <div class="position-relative z-1" style="max-width: 500px; margin: 0 auto;">
+            <div class="d-flex align-items-center gap-3 mb-5">
+                <div class="bg-white rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 28px; font-variation-settings: 'FILL' 1;">school</span>
+                </div>
+                <span class="fs-3 fw-bold tracking-tight text-white">EduLearn</span>
+            </div>
+            
+            <h1 class="display-5 fw-bold text-white lh-sm mb-4 tracking-tight">
+                Empowering the <br/> <span style="color: var(--primary-fixed);">Curators of Tomorrow.</span>
+            </h1>
+            
+            <p class="text-white opacity-75 fs-5 lh-base mb-5 pb-3">
+                Join a community of lifelong learners and gain access to curated educational experiences designed for editorial authority.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right Panel: Registration Form -->
+    <div class="col-12 col-md-6 d-flex align-items-center justify-content-center bg-surface px-4 py-5">
+        <div class="w-100" style="max-width: 440px;">
+            <div class="mb-5">
+                <h2 class="fs-2 fw-bold text-on-surface tracking-tight mb-2">Create Account</h2>
+                <p class="text-on-surface-variant fs-6 mb-0">Start your learning journey with a curated edge.</p>
+            </div>
+
+            <form method="post" id="registerForm" class="d-flex flex-column gap-4">
+                @Html.AntiForgeryToken()
+                
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" style="font-size: 14px; padding: 10px;">@Model.ErrorMessage</div>
+                }
+
+                <div>
+                    <label class="form-label text-on-surface-variant text-uppercase fw-semibold tracking-widest mb-2" style="font-size: 11px;">Full Name</label>
+                    <div class="position-relative input-group-custom">
+                        <input asp-for="Input.FullName" class="form-control-custom w-100 py-3 ps-3 pe-5" placeholder="Alex Johnson" />
+                    </div>
+                    <span asp-validation-for="Input.FullName" class="text-danger" style="font-size: 12px;"></span>
+                </div>
+
+                <div>
+                    <label class="form-label text-on-surface-variant text-uppercase fw-semibold tracking-widest mb-2" style="font-size: 11px;">Email Address</label>
+                    <div class="position-relative input-group-custom">
+                        <input asp-for="Input.Email" class="form-control-custom w-100 py-3 ps-3 pe-5" placeholder="alex@example.com" />
+                    </div>
+                    <span asp-validation-for="Input.Email" class="text-danger" style="font-size: 12px;"></span>
+                </div>
+
+                <div>
+                    <label class="form-label text-on-surface-variant text-uppercase fw-semibold tracking-widest mb-2" style="font-size: 11px;">Password</label>
+                    <div class="position-relative input-group-custom mb-3">
+                        <input asp-for="Input.Password" type="password" class="form-control-custom w-100 py-3 ps-3 pe-5" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Input.Password" class="text-danger" style="font-size: 12px;"></span>
+                </div>
+
+                <div>
+                    <label class="form-label text-on-surface-variant text-uppercase fw-semibold tracking-widest mb-2" style="font-size: 11px;">Confirm Password</label>
+                    <div class="position-relative input-group-custom">
+                        <input asp-for="Input.ConfirmPassword" type="password" class="form-control-custom w-100 py-3 ps-3 pe-5" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger" style="font-size: 12px;"></span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 mt-2">
+                    <input asp-for="Input.AgreeToTerms" type="checkbox" class="form-check-input mt-0 rounded cursor-pointer border-2" style="width: 20px; height: 20px; border-color: var(--surface-container-high);" />
+                    <label class="form-check-label text-on-surface-variant" style="font-size: 13px;">
+                        I agree to <a class="text-primary fw-semibold text-decoration-none" href="#">Terms of Service</a>
+                    </label>
+                </div>
+                <span asp-validation-for="Input.AgreeToTerms" class="text-danger" style="font-size: 12px;"></span>
+
+                <button type="submit" class="btn-gradient w-100 py-3 mt-3 rounded-xl fw-bold shadow-lg-primary active-scale tracking-wide">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="mt-5 text-center">
+                <p class="text-on-surface-variant text-[14px]">
+                    Already have an account? 
+                    <a href="/auth/login/" class="text-primary fw-bold text-decoration-none ms-1 hover-underline">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

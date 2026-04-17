@@ -1,0 +1,157 @@
+@page "/results/"
+@model ELearningPlatform.Web.Pages.Results.IndexModel
+@{
+    ViewData["Title"] = "Results History";
+}
+
+<!-- Style block for specific pseudo elements mapping to Bootstrap -->
+<style>
+    /* Styling to handle hover state for table row action buttons */
+    .row-action-btn { opacity: 0; transition: opacity 0.2s ease; }
+    .table-row-hover:hover .row-action-btn { opacity: 1; text-decoration: underline !important; }
+    
+    /* Styling to handle hover state for chart Tooltips */
+    .chart-tooltip {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+    }
+    .bar-chart-hover:hover .chart-tooltip { opacity: 1; }
+</style>
+
+<!-- Hero Header Component -->
+<header class="mb-5 mx-auto px-1" style="max-width: 1140px;">
+    <h1 class="font-black tracking-tighter text-on-surface lh-sm mb-4 display-3">My Results</h1>
+    
+    <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="bg-surface-container-lowest p-4 rounded-xl ghost-border shadow-sm h-100">
+                <p class="text-[11px] fw-bold text-outline tracking-widest text-uppercase mb-1">Total Attempts</p>
+                <p id="stat-total-attempts" class="fs-2 fw-bold mb-0 lh-1">--</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="p-4 rounded-xl shadow-lg-primary custom-gradient text-white h-100" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%); border: 1px solid var(--primary-container);">
+                <p class="text-[11px] fw-bold tracking-widest text-uppercase mb-1 opacity-75">Avg Score</p>
+                <p id="stat-avg-score" class="fs-2 fw-bold mb-0 lh-1">--</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="bg-surface-container-lowest p-4 rounded-xl ghost-border shadow-sm h-100">
+                <p class="text-[11px] fw-bold text-outline tracking-widest text-uppercase mb-1">Best Score</p>
+                <p id="stat-best-score" class="fs-2 fw-bold mb-0 lh-1">--</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="bg-surface-container-lowest p-4 rounded-xl ghost-border shadow-sm h-100">
+                <p class="text-[11px] fw-bold text-outline tracking-widest text-uppercase mb-1">Total Points</p>
+                <p id="stat-total-points" class="fs-2 fw-bold mb-0 lh-1">--</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Charts & Filters Container -->
+<section class="row g-4 mb-5 mx-auto align-items-start" style="max-width: 1140px;">
+    
+    <!-- Trend Chart (Simple Bar Chart) -->
+    <div class="col-12 col-lg-8">
+        <div class="bg-surface-container-lowest p-4 p-md-5 rounded-2xl ghost-border shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fs-5 fw-bold text-on-surface tracking-tight mb-1">Performance Trend</h2>
+                    <p class="text-[14px] text-outline mb-0">Score history of your last 7 attempts</p>
+                </div>
+                <div class="d-flex gap-3 text-[10px] fw-bold text-uppercase tracking-widest">
+                    <div class="d-flex align-items-center gap-1"><div class="rounded-1" style="width: 10px; height: 10px; background-color: var(--primary);"></div> Pass</div>
+                    <div class="d-flex align-items-center gap-1"><div class="rounded-1" style="width: 10px; height: 10px; background-color: var(--error);"></div> Fail</div>
+                </div>
+            </div>
+            
+            <div id="trend-chart-container" class="d-flex align-items-end justify-content-between gap-2 gap-md-3 px-2 pt-4" style="height: 192px;">
+                <!-- JS Injected Chart Bars -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="col-12 col-lg-4 d-flex flex-column gap-4">
+        <div class="bg-surface-container-low p-4 rounded-xl">
+            <h3 class="text-[14px] fw-bold text-on-surface mb-3">Filter Results</h3>
+            <div class="d-flex flex-column gap-3">
+                <div>
+                    <label class="d-block text-[10px] fw-bold text-outline text-uppercase tracking-widest mb-1">Search Quizzes</label>
+                    <input id="search-quizzes" class="form-control-custom w-100 border-0 bg-surface-container-lowest py-2 px-3" type="text" placeholder="All Quizzes"/>
+                </div>
+                <div>
+                    <label class="d-block text-[10px] fw-bold text-outline text-uppercase tracking-widest mb-1">Time Period</label>
+                    <select id="filter-time" class="form-control-custom form-select w-100 border-0 bg-surface-container-lowest py-2 px-3">
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>This Semester</option>
+                        <option>All Time</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="d-block text-[10px] fw-bold text-outline text-uppercase tracking-widest mb-1">Course</label>
+                    <select id="filter-course" class="form-control-custom form-select w-100 border-0 bg-surface-container-lowest py-2 px-3">
+                        <option>All Courses</option>
+                        <option>UI/UX Foundations</option>
+                        <option>Advanced Calculus</option>
+                        <option>Modern Architecture</option>
+                    </select>
+                </div>
+                <button id="btn-apply-filters" class="btn btn-dark w-100 fw-bold py-2 mt-1 rounded-lg">Apply Filters</button>
+            </div>
+        </div>
+        
+        <!-- Marketing Content Mockup -->
+        <div class="position-relative overflow-hidden rounded-xl bg-primary text-white p-4 d-flex flex-column justify-content-end" style="min-height: 200px;">
+            <img alt="Data Vis" class="position-absolute top-0 start-0 w-100 h-100 object-cover opacity-25" style="mix-blend-mode: overlay;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS5aClgM8wqLR5j4Tgb0kM36MTjoJCIfZKcVYW0nyL2fyhNZTRvQGrqbR18-OmakS5FshwSHuMyqDpdBV6GdTTtv27EOWUujsoqq7k01EDAlNg_3IIVXwYUg8KOcCtHnYhWWQ2qbbwExPUpOR87S0kKejqR_dHvd_I60rFBb2hL28_Al7JdHH82lBwfCVuxNyx0St89x6P6ebNiYFKRjrPFxCYONi34S8DNCziqqVWK6fc4T3X7WiMFmQLangyzXj92RH1XsSxe3o"/>
+            <div class="position-relative z-1">
+                <p class="text-[10px] fw-bold text-primary-fixed uppercase tracking-widest mb-1">Editor's Choice</p>
+                <h4 class="fs-5 fw-bold lh-sm mb-3">Deep Dive: Advanced Data Structures</h4>
+                <button class="btn btn-light rounded-pill border-0 text-primary fw-bold text-[12px] px-3 py-1 bg-white">Start Review</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results Table Section -->
+<section class="mx-auto" style="max-width: 1140px;">
+    <div class="bg-surface-container-lowest rounded-xl ghost-border overflow-hidden shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 custom-table">
+                <thead class="bg-surface-container-low" style="background-color: rgba(243, 244, 245, 0.5) !important;">
+                    <tr>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest" scope="col">Quiz Name</th>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest" scope="col">Course</th>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest" scope="col">Score</th>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest" scope="col">Date</th>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest" scope="col">Status</th>
+                        <th class="border-0 px-4 py-3 text-[10px] fw-bold text-outline text-uppercase tracking-widest text-end" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="results-table-body" class="border-top-0">
+                    <!-- JS Injected Result Rows -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Table Footer Pagination -->
+        <div class="px-4 py-3 d-flex justify-content-between align-items-center border-top border-outline-variant-10" style="background-color: rgba(243, 244, 245, 0.5);">
+            <p id="table-pagination-info" class="mb-0 text-[12px] text-outline fw-medium">Showing -- of -- results</p>
+            <div class="d-flex gap-1" id="table-pagination-controls">
+                 <!-- JS controls mapping -->
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/pages/results.js" asp-append-version="true"></script>
+}

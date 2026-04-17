@@ -1,0 +1,86 @@
+@page "/auth/login/"
+@model ELearningPlatform.Web.Pages.Auth.LoginModel
+@{
+    ViewData["HideLayout"] = true;
+    ViewData["Title"] = "Sign In";
+    ViewData["BodyClass"] = "overflow-hidden";
+}
+
+<main class="d-flex min-h-screen">
+    <!-- Left Panel: The Academic Curator Brand Canvas -->
+    <section class="d-none d-lg-flex w-50 position-relative overflow-hidden bg-primary align-items-center justify-content-center p-5 p-xxl-0">
+        <!-- Decorative Abstract Shapes -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-25 overflow-hidden pointer-events-none">
+            <div class="position-absolute rounded-circle bg-primary-container" style="top: -5rem; left: -5rem; width: 24rem; height: 24rem; filter: blur(120px);"></div>
+            <div class="position-absolute rounded-circle bg-surface-tint" style="top: 50%; right: 0; width: 500px; height: 500px; filter: blur(150px);"></div>
+            <div class="position-absolute" style="bottom: -10%; left: 10%; width: 18rem; height: 18rem; border: 40px solid rgba(226, 223, 255, 0.2); border-radius: 50%; transform: rotate(45deg);"></div>
+            <div class="position-absolute rounded-xl" style="top: 20%; right: 10%; width: 8rem; height: 24rem; background-color: rgba(226, 223, 255, 0.1); transform: skewX(-12deg);"></div>
+        </div>
+        <div class="position-relative z-1 max-w-xl" style="max-width: 500px;">
+            <h1 class="text-white font-bold tracking-tight mb-4" style="font-size: 36px; line-height: 1.2;">Learn Without Limits</h1>
+            <p class="text-white opacity-75 fw-light mb-5" style="font-size: 16px; line-height: 1.6;">
+                Join thousands of students mastering new skills every day through our curated, world-class education platform.
+            </p>
+            <div class="d-flex flex-column gap-4">
+                <!-- Feature Bullets -->
+                <div class="d-flex align-items-start gap-3">
+                    <div class="flex-shrink-0 rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 24px; height: 24px; background-color: rgba(255,255,255,0.1);">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+                    </div>
+                    <div>
+                        <p class="text-white fw-medium mb-0" style="font-size: 14px;">Expert-Led Curriculum</p>
+                        <p class="text-white opacity-50 mt-1 mb-0" style="font-size: 12px;">High-quality content designed by industry professionals.</p>
+                    </div>
+                </div>
+                <!-- Copy identically other bullets -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Panel: Login Interface -->
+    <section class="w-100 w-lg-50 d-flex align-items-center justify-content-center p-4 bg-surface-container-lowest" style="flex: 1;">
+        <div class="w-100" style="max-width: 380px;">
+            <div class="d-flex align-items-center gap-2 mb-5">
+                <div class="bg-primary rounded-xl d-flex align-items-center justify-content-center shadow-lg-primary" style="width: 40px; height: 40px;">
+                    <span class="material-symbols-outlined text-white">school</span>
+                </div>
+                <span style="font-size: 20px; font-weight: bold; letter-spacing:-0.5px;">EduLearn</span>
+            </div>
+            
+            <div class="mb-4">
+                <h2 style="font-size: 28px; font-weight: bold; letter-spacing: -0.5px; margin-bottom: 8px;">Welcome back</h2>
+                <p class="text-on-surface-variant" style="font-size: 14px;">Sign in to continue learning</p>
+            </div>
+
+            <form method="post" id="loginForm" class="d-flex flex-column gap-4">
+                @Html.AntiForgeryToken()
+                
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" style="font-size: 14px; padding: 10px;">@Model.ErrorMessage</div>
+                }
+
+                <div class="d-flex flex-column gap-1">
+                    <label class="text-on-surface-variant text-uppercase fw-medium" style="font-size: 11px; letter-spacing: 1px;" for="email">Email Address</label>
+                    <input asp-for="Input.Email" class="form-control-custom w-100 px-3 py-2" style="height: 48px;" placeholder="alex@example.com" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="text-danger" style="font-size: 12px;"></span>
+                </div>
+
+
+                <div class="d-flex flex-column gap-1">
+                    <label class="text-on-surface-variant text-uppercase fw-medium" style="font-size: 11px; letter-spacing: 1px;" for="password">Password</label>
+                    <input asp-for="Input.Password" type="password" class="form-control-custom w-100 px-3 py-2" style="height: 48px;" placeholder="••••••••" autocomplete="current-password" />
+                </div>
+
+                <button type="submit" class="btn-gradient w-100 rounded-xl fw-semibold tracking-tight shadow-lg-primary active-scale transition-all" style="height: 44px;">Sign In</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-on-surface-variant" style="font-size: 14px;">
+                    Don't have an account? 
+                    <a asp-page="/Auth/Register" class="text-primary fw-bold text-decoration-none">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </section>
+</main>

@@ -1,0 +1,72 @@
+@page "/courses/"
+@model ELearningPlatform.Web.Pages.Courses.IndexModel
+@{
+    ViewData["Title"] = "All Courses";
+}
+
+<!-- Page Header Section -->
+<div class="mb-5">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4 mb-5">
+        <div>
+            <h1 class="font-black text-on-surface tracking-tighter mb-1" style="font-size: 3.5rem;">All Courses</h1>
+            <p class="text-[16px] text-on-surface-variant fw-medium mb-0">Discover our curriculum to elevate your skills</p>
+        </div>
+        <div class="d-none d-lg-flex align-items-center gap-3">
+             <div class="bg-primary-container text-white px-4 py-2 rounded-pill fw-bold text-[12px] shadow-sm">
+                8 TRANSFORMATIONAL COURSES
+             </div>
+        </div>
+    </div>
+    
+    <!-- Toolbar: Search & Filters -->
+    <div class="bg-surface-container-low p-3 rounded-2xl d-flex flex-column flex-md-row gap-3 align-items-center mb-4 border border-outline-variant-10">
+        <div class="position-relative flex-grow-1 w-100">
+            <span class="material-symbols-outlined position-absolute top-50 translate-middle-y text-outline" style="left: 16px;">search</span>
+            <input class="form-control-custom py-2 w-100 border-0 bg-surface-container-lowest" id="search-input" style="padding-left: 48px; height: 52px;" placeholder="Search for courses, skills, or topics..." type="text"/>
+        </div>
+        <div class="d-flex gap-2 w-100 w-md-auto">
+            <select class="form-control-custom form-select border-0 bg-surface-container-lowest py-2 px-3 flex-grow-1" style="min-width: 160px; height: 52px; cursor: pointer;">
+                <option>All Categories</option>
+                <option>Technology</option>
+                <option>Design</option>
+                <option>Business</option>
+            </select>
+            <select class="form-control-custom form-select border-0 bg-surface-container-lowest py-2 px-3 flex-grow-1" id="sort-dropdown" style="min-width: 160px; height: 52px; cursor: pointer;">
+                <option>Newest First</option>
+                <option>Oldest First</option>
+                <option>A-Z (Title)</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Pills -->
+<div class="d-flex flex-wrap align-items-center gap-2 mb-5" id="filter-pills">
+    <button class="btn bg-primary text-white text-[12px] fw-semibold tracking-widest rounded-pill px-4 py-2 shadow-lg-primary active-filter">ALL</button>
+    <button class="btn bg-surface-container-highest text-on-surface-variant text-[12px] fw-semibold tracking-widest rounded-pill px-4 py-2 transition-colors">TECHNOLOGY</button>
+    <button class="btn bg-surface-container-highest text-on-surface-variant text-[12px] fw-semibold tracking-widest rounded-pill px-4 py-2 transition-colors">DESIGN</button>
+    <button class="btn bg-surface-container-highest text-on-surface-variant text-[12px] fw-semibold tracking-widest rounded-pill px-4 py-2 transition-colors">BUSINESS</button>
+    <button class="btn bg-surface-container-highest text-on-surface-variant text-[12px] fw-semibold tracking-widest rounded-pill px-4 py-2 transition-colors">SCIENCE</button>
+</div>
+
+<!-- Courses Grid (Injected via JS) -->
+<div class="row g-4 mb-5" id="courses-grid">
+    <!-- Loaded dynamically by courses.js -->
+</div>
+
+<!-- Pagination (Injected via JS but we keep the structure here just in case) -->
+<nav class="d-flex align-items-center justify-content-center gap-3" id="pagination-controls">
+    <button class="btn bg-surface-container-low text-on-surface-variant rounded-xl d-flex align-items-center justify-content-center transition-colors" style="width: 40px; height: 40px;" onmouseover="this.style.backgroundColor='var(--surface-container-high)'" onmouseout="this.style.backgroundColor='var(--surface-container-low)'">
+        <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <div class="d-flex align-items-center gap-2" id="pagination-numbers">
+        <!-- Numbers -->
+    </div>
+    <button class="btn bg-surface-container-low text-on-surface-variant rounded-xl d-flex align-items-center justify-content-center transition-colors" style="width: 40px; height: 40px;" onmouseover="this.style.backgroundColor='var(--surface-container-high)'" onmouseout="this.style.backgroundColor='var(--surface-container-low)'">
+        <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+</nav>
+
+@section Scripts {
+    <script src="~/js/pages/courses.js" asp-append-version="true"></script>
+}

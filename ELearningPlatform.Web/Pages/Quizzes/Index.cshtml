@@ -1,0 +1,55 @@
+@page "/quizzes/"
+@model ELearningPlatform.Web.Pages.Quizzes.IndexModel
+@{
+    ViewData["Title"] = "Quizzes";
+}
+
+<!-- Page Header -->
+<div class="mb-5 m-5">
+    <h1 class="fs-2 fw-bold tracking-tight mb-2">All Quizzes</h1>
+    <p class="text-on-surface-variant text-[14px]">Test your knowledge across all courses</p>
+</div>
+
+@if (Model.AllQuizzes.Count == 0)
+{
+    <div class="text-center py-5">
+        <span class="material-symbols-outlined text-outline mb-3" style="font-size: 64px;">quiz</span>
+        <h3 class="fs-5 fw-bold text-on-surface">No quizzes available yet</h3>
+        <p class="text-on-surface-variant">Quizzes will appear here once instructors create them.</p>
+        <a href="/courses/" class="btn btn-outline-primary rounded-xl mt-2">Browse Courses</a>
+    </div>
+}
+else
+{
+    <div class="row m-4 g-4 mb-5">
+        @foreach (var item in Model.AllQuizzes)
+        {
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant-10 p-4 h-100 d-flex flex-column hover-shadow transition-all">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="bg-surface-container-high rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                            <span class="material-symbols-outlined text-primary">quiz</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h3 class="fw-bold text-[16px] mb-0 text-truncate">@item.Quiz.Title</h3>
+                            <p class="text-[12px] text-primary fw-medium mb-0 text-truncate">@item.CourseTitle</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-2 mb-4 text-outline text-[12px]">
+                        <span class="material-symbols-outlined text-[16px]">list_alt</span>
+                        <span>@item.Quiz.QuestionCount Questions</span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <a href="/quizzes/take/@item.CourseId/@item.Quiz.QuizId/"
+                           class="btn w-100 py-2 btn-gradient fw-bold text-[14px] rounded-xl shadow-sm transition-all active-scale d-flex align-items-center justify-content-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                            Take Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

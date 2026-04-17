@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ELearningPlatform.API\\ELearningPlatform.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ELearningPlatform.Web\\ELearningPlatform.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
